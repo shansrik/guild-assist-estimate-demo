@@ -1,35 +1,27 @@
-'use client'
-
-const hours = [
-  { time: '8 AM', icon: '☀️', temp: 34 },
-  { time: '9 AM', icon: '🌤️', temp: 36 },
-  { time: '10 AM', icon: '⛅', temp: 39 },
-  { time: '11 AM', icon: '🌥️', temp: 42 },
-  { time: '12 PM', icon: '☁️', temp: 44 },
-  { time: '1 PM', icon: '🌦️', temp: 45 },
-  { time: '2 PM', icon: '🌧️', temp: 43 },
-  { time: '3 PM', icon: '🌦️', temp: 41 },
-  { time: '4 PM', icon: '⛅', temp: 39 },
-  { time: '5 PM', icon: '🌤️', temp: 37 },
-  { time: '6 PM', icon: '🌙', temp: 35 },
-  { time: '7 PM', icon: '🌙', temp: 33 },
-]
-
 export default function WeatherBanner() {
+  const hours = [
+    { time: 'Now', icon: '🌤️', temp: 54, color: 'text-orange-400' },
+    { time: '1 PM', icon: '☀️', temp: 56, color: 'text-orange-400' },
+    { time: '2 PM', icon: '☀️', temp: 57, color: 'text-orange-400' },
+    { time: '3 PM', icon: '🌤️', temp: 55, color: 'text-orange-400' },
+    { time: '4 PM', icon: '🌥️', temp: 52, color: 'text-gray-400' },
+    { time: '5 PM', icon: '🌥️', temp: 49, color: 'text-gray-400' },
+    { time: '6 PM', icon: '🌦️', temp: 46, color: 'text-blue-400' },
+    { time: '7 PM', icon: '🌧️', temp: 44, color: 'text-blue-400' },
+  ]
+
   return (
-    <div className="bg-blue-50 border-b overflow-x-auto no-scrollbar">
-      <div className="flex px-3 py-2 gap-1" style={{ minWidth: 'max-content' }}>
-        <div className="flex items-center mr-2 pr-2 border-r border-blue-200">
-          <span className="text-xs text-gray-500 font-medium">Joliet, IL</span>
-        </div>
+    <div className="bg-white border-b">
+      <div className="flex justify-between items-center px-4 pt-2 pb-1">
+        <span className="text-xs font-bold text-gray-900 tracking-wide">JOLIET, IL</span>
+        <span className="text-xs text-gray-500">54°F Partly Cloudy</span>
+      </div>
+      <div className="flex overflow-x-auto no-scrollbar px-3 pb-2 gap-4">
         {hours.map((h) => (
-          <div
-            key={h.time}
-            className="flex flex-col items-center px-2 py-1 min-w-[48px]"
-          >
-            <span className="text-xs text-gray-400">{h.time}</span>
-            <span className="text-xl leading-tight">{h.icon}</span>
-            <span className="text-xs text-gray-600">{h.temp}°</span>
+          <div key={h.time} className="flex flex-col items-center min-w-[40px]">
+            <span className="text-[11px] text-gray-400 mb-0.5">{h.time}</span>
+            <span className="text-xl leading-none mb-0.5">{h.icon}</span>
+            <span className="text-xs font-bold text-gray-800">{h.temp}°</span>
           </div>
         ))}
       </div>

@@ -1,6 +1,15 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-guild-orange: #C4622B;
+  --color-guild-orange-light: #F5EDE8;
+}
+
+@layer base {
+  :root {
+    --guild-orange: #C4622B;
+  }
+}
 
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar { display: none; }

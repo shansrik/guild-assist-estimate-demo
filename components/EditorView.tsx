@@ -1,61 +1,31 @@
 'use client'
+import { GripVertical, X } from 'lucide-react'
+import { Message } from '@/types'
 
-import { GripVertical, X, Plus } from 'lucide-react'
-import { Message } from './MessageBubble'
+interface Props { messages: Message[] }
 
-interface EditorViewProps {
-  messages: Message[]
-}
-
-export default function EditorView({ messages }: EditorViewProps) {
+export default function EditorView({ messages }: Props) {
   return (
-    <div className="flex-1 overflow-y-auto bg-gray-50 p-4">
-      <h2 className="text-sm font-semibold text-gray-700 mb-3">Conversation Editor</h2>
-      <div className="flex flex-col gap-2">
-        {messages.map((msg) => (
-          <div
-            key={msg.id}
-            className="bg-white rounded-xl shadow-sm border border-gray-100 px-3 py-3 flex items-start gap-2"
-          >
-            {/* Drag handle */}
-            <button className="mt-0.5 cursor-grab active:cursor-grabbing flex-shrink-0">
-              <GripVertical size={16} className="text-gray-300" />
-            </button>
-
-            {/* Content */}
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
-                <span
-                  className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
-                    msg.role === 'bot'
-                      ? 'bg-orange-100 text-orange-700'
-                      : 'bg-blue-100 text-blue-700'
-                  }`}
-                >
-                  {msg.role === 'bot' ? 'Guild Assist' : 'User'}
-                </span>
-                <span className="text-xs text-gray-400">{msg.timestamp}</span>
-              </div>
-              <p className="text-xs text-gray-600 truncate">{msg.content}</p>
-            </div>
-
-            {/* Delete button */}
-            <button
-              className="flex-shrink-0 p-1 rounded-md hover:bg-red-50 transition-colors"
-              aria-label="Delete message"
-            >
-              <X size={14} className="text-gray-400 hover:text-red-400" />
-            </button>
+    <div className="flex-1 overflow-y-auto p-3">
+      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Conversation Editor</p>
+      {messages.map(m => (
+        <div key={m.id} className="flex items-start gap-2 bg-white border rounded-xl p-3 mb-2 shadow-sm">
+          <GripVertical size={16} className="text-gray-300 mt-0.5 flex-shrink-0" />
+          <div className="flex-1 min-w-0">
+            <span className={`text-[10px] font-bold uppercase tracking-wider ${m.role === 'bot' ? 'text-orange-600' : 'text-blue-600'}`}>
+              {m.role === 'bot' ? 'Guild Assist' : 'You'}
+            </span>
+            <p className="text-xs text-gray-600 truncate mt-0.5">{m.content}</p>
           </div>
-        ))}
-      </div>
-
-      {/* Add Message button */}
+          <button className="text-gray-300 hover:text-gray-500 flex-shrink-0">
+            <X size={14} />
+          </button>
+        </div>
+      ))}
       <button
-        className="mt-4 w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-gray-200 rounded-xl text-sm text-gray-500 hover:border-orange-300 hover:text-orange-500 transition-colors"
+        className="w-full mt-2 py-2 text-sm rounded-xl border-2 border-dashed border-gray-200 text-gray-400 hover:border-orange-300 hover:text-orange-500 transition-colors"
       >
-        <Plus size={16} />
-        Add Message
+        + Add Message
       </button>
     </div>
   )

@@ -1,9 +1,11 @@
-import ChatInterface from "@/components/ChatInterface";
+import ChatInterface from '@/components/ChatInterface'
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <ChatInterface />
-    </div>
-  );
+    <main className="flex items-center justify-center min-h-screen bg-gray-100">
+      <div className="w-full max-w-sm h-screen bg-white flex flex-col overflow-hidden shadow-2xl">
+        <ChatInterface />
+      </div>
+    </main>
+  )
 }

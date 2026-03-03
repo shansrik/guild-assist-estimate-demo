@@ -1,38 +1,23 @@
 'use client'
-
-import { Menu, FileSearch } from 'lucide-react'
+import { Menu } from 'lucide-react'
 
 interface HeaderProps {
   onHamburger: () => void
   onFileSearch: () => void
 }
 
-export default function Header({ onHamburger, onFileSearch }: HeaderProps) {
+export default function Header({ onHamburger }: HeaderProps) {
   return (
-    <div className="bg-white border-b px-4 py-3 flex items-center justify-between">
-      <button
-        onClick={onHamburger}
-        className="p-1 rounded-md hover:bg-gray-100 transition-colors"
-        aria-label="Open menu"
-      >
-        <Menu size={22} className="text-gray-700" />
+    <div className="flex items-center justify-between px-4 py-3 border-b bg-white">
+      <button onClick={onHamburger} className="flex items-center gap-2 text-gray-600">
+        <Menu size={22} />
+        <span className="text-sm font-medium text-gray-700">Chat</span>
       </button>
-
-      <div className="flex flex-col items-center">
-        <span className="font-bold text-gray-900 text-sm">DM with Guild Assist</span>
-        <div className="flex items-center gap-1 mt-0.5">
-          <span className="w-2 h-2 rounded-full bg-green-500 inline-block"></span>
-          <span className="text-xs text-gray-500">Online</span>
-        </div>
+      <div className="flex items-center gap-2">
+        <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
+        <span className="text-sm">DM with <span className="font-bold text-gray-900">Guild Assist</span></span>
       </div>
-
-      <button
-        onClick={onFileSearch}
-        className="p-1 rounded-md hover:bg-gray-100 transition-colors"
-        aria-label="Search drawings"
-      >
-        <FileSearch size={22} className="text-gray-700" />
-      </button>
+      <button className="text-sm text-gray-500 hover:text-gray-700">Sign Out</button>
     </div>
   )
 }

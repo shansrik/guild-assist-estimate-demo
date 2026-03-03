@@ -1,5 +1,4 @@
 'use client'
-
 import { useState } from 'react'
 import EstimateCard from './EstimateCard'
 import ClarifyingQuestions from './ClarifyingQuestions'
@@ -11,7 +10,7 @@ export default function ResultsPhase() {
   const [allAnswered, setAllAnswered] = useState(false)
 
   return (
-    <div className="flex-1 overflow-y-auto px-4 py-4">
+    <div className="flex-1 overflow-y-auto p-4">
       <EstimateCard />
       <ClarifyingQuestions onAllAnswered={() => setAllAnswered(true)} />
       {allAnswered && (
